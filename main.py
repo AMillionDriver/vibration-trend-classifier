@@ -20,9 +20,10 @@ def S(t,v):
  k=[i for i in range(6,n-6)if t[i-1]-t[0]>=10 and t[-1]-t[i]>=14]
  w=[M(l[j:j+3])for j in range(n-2)]
  b=1+n//120
- c,j=max((((max(M(l[i::b]),max(w[i:-4:b]or[0]))-D(l[:i:b])[0])/D(l[:i:b])[1],i)for i in k[::b]),default=(0,0))
+ c,j=max((((max(M(l[i:-5:b]or[0]),max(w[i:-6:b]or[0]))-D(l[:i:b])[0])/D(l[:i:b])[1],i)for i in k[::b]),default=(0,0))
  if c<2.2:
-  if min(l[-2:])>M(l[:-2])+.12 and T-(t[-3]+t[-2])/2<7:return"insufficient_data",None
+  for r in 2,5:
+   if min(l[-r:])>M(l[:-r])+.12 and T-(t[-r-1]+t[-r])/2<7:return"insufficient_data",None
   return"no_change",None
  m,s=D(l[:j])
  i=next((i for i in k if min(l[i:i+3])>m+2.5*s),j)
@@ -30,7 +31,7 @@ def S(t,v):
  d=len(p)//3
  a,b,c,x=M(p[:d]),M(p[d:2*d]),M(p[2*d:]),max(w[i:])
  e,y=x-m,c-m
- if y<.5*e and x-c>3*s:return"spike_recovery",t[i]
+ if y<.5*e and x-c>max(.15,3*s):return"spike_recovery",t[i]
  if y<2.2*s:return"no_change",None
  if c-a>.12:return"sustained_rise",t[i]
  return"step_stable",t[i]

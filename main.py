@@ -10,7 +10,7 @@ def D(a):
 def S(t,v):
  l=[math.log10(x)for x in v]
  s=sorted(l)
- g,j=max((s[i+1]-s[i],i)for i in range(len(l)-1))
+ g,j=max((s[i+1]-s[i],i)for i in range(len(t)-1))
  if g>.18 and M(s[:j+1])<-.5:t,l=zip(*[(a,b)for a,b in zip(t,l)if b>s[j]])
  if len(t)<15 or t[-1]-t[0]<14:return"insufficient_data",None
  T=t[-1]
@@ -22,8 +22,7 @@ def S(t,v):
  b=1+n//120
  c,j=max((((max(M(l[i::b]),max(w[i:-4:b]or[0]))-D(l[:i:b])[0])/D(l[:i:b])[1],i)for i in k[::b]),default=(0,0))
  if c<2.2:
-  m,s=D(l[:-2])
-  if min(l[-2:])>m+4*s and T-(t[-3]+t[-2])/2<7:return"insufficient_data",None
+  if min(l[-2:])>M(l[:-2])+.12 and T-(t[-3]+t[-2])/2<7:return"insufficient_data",None
   return"no_change",None
  m,s=D(l[:j])
  i=next((i for i in k if min(l[i:i+3])>m+2.5*s),j)
